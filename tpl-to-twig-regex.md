@@ -2,9 +2,9 @@
 https://github.com/opencart/opencart/wiki/Upgrading-themes-from-2.3-to-3.0
 
 ### --Заменить вывод простых переменных:
-`	<\?php\s+echo\s+[$](\w*\b)\s*[;]\s*\?>`
-	 на
-	`{{  }}`
+	<\?php\s+echo\s+[$](\w*\b)\s*[;]\s*\?>
+	на
+	{{  }}
 
 
 ### --Заменить вывод переменных(одномерные массивы):
