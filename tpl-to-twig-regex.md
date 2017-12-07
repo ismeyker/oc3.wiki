@@ -13,61 +13,55 @@ https://github.com/opencart/opencart/wiki/Upgrading-themes-from-2.3-to-3.0
 	{{ $1.$2 }}
 
 
-### --Замена конструкции `<?php if($var) { ?>`
+### --Замена конструкции `<?php if($var) { ?>`:
 	<\?php\s+if\s*\(\s*[$](\w+\b)\s*\)\s*{\s*\?>
 	на
 	{% if $1 %}
 
 
-### --Замена конструкции <?php if(isset($var)){ ?>:
+### --Замена конструкции `<?php if(isset($var)){ ?>`:
 	<\?php\s+if\s*\(isset\(\s*[$](\w+\b)\s*\)\s*\)\s*{\s*\?>
 	на
 	{% if $1 %}
 
 
-### --Замена конструкции <?php if(!isset($var)){ ?>:
+### --Замена конструкции `<?php if(!isset($var)){ ?>`:
 	<\?php\s+if\s*\(!isset\(\s*[$](\w+\b)\s*\)\s*\)\s*{\s*\?>
 	на
 	{% if not $1 %}
 
 
-### --Замена конструкции <?php if(isset($arr['item'])) echo $arr['item']; ?>:
+### --Замена конструкции `<?php if(isset($arr['item'])) echo $arr['item']; ?>`:
 	<\?php\s+if\s*\(isset\(\s*[$](\w+\b)\['(\w+\b)'\]\)\)\s*echo\s*[$](\w+\b)\['(\w+\b)'\]\s*;\s*\?>
 	на
 	{{ $1.$2 ? $1.$2 : '' }}
 
 
-### --Замена конструкции <?php if(isset($arr['item'])) {echo $arr['item'];} else {echo "false";} ?>:
+### --Замена конструкции `<?php if(isset($arr['item'])) {echo $arr['item'];} else {echo "false";} ?>`:
 	<\?php\s+if\s*\(isset\(\s*[$](\w+\b)\['(\w+\b)'\]\)\)\s*\{echo\s*[$](\w+\b)\['(\w+\b)'\];\}\s*else\s*\{\s*echo\s*"(\w+\b)";\s*\}\s*\?>
 	на
 	{{ $1.$2 ? $1.$2 : '$5' }}
 
 
-### --Замена конструкции <?php foreach($arr as $val) { ?>:
+### --Замена конструкции `<?php foreach($arr as $val) { ?>`:
 	<\?php\s*foreach\s*\([$](\w+\b)\s*as\s*[$](\w+\b)\s*\)\s*{\s*\?>
 	на
 	{% for $2 in $1 %}
 
 
-### --Замена конструкции <?php $filter_row++; ?>:
+### --Замена конструкции `<?php $filter_row++; ?>`:
 	<\?php\s*[$](\w+\b)\+\+\s*;\s*\?>
 	на
 	{% set $1 = $1 + 1 %}
 
 
-
-
-
-
-
-### --Замена конструкции <?php echo HTTP_CATALOG; ?>
+### --Замена конструкции `<?php echo HTTP_CATALOG; ?>`:
 	<\?php\s*echo\s*(\u+_\u+)\s*;\s*\?>
 	на
 	{{ constant('$1') }}
 
 
-
-### --Замена конструкции <?php } else { ?>:
+### --Замена конструкции `<?php } else { ?>`:
 	<\?php\s*\}\s*else\s*\{\s*\?>
 	на
 	{% else %}
