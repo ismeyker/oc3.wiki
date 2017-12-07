@@ -13,7 +13,7 @@ https://github.com/opencart/opencart/wiki/Upgrading-themes-from-2.3-to-3.0
 	{{ $1.$2 }}
 
 
-### --Замена конструкции <?php if($var) { ?>
+### --Замена конструкции `<?php if($var) { ?>`
 	<\?php\s+if\s*\(\s*[$](\w+\b)\s*\)\s*{\s*\?>
 	на
 	{% if $1 %}
