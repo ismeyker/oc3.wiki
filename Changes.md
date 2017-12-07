@@ -1,6 +1,9 @@
 --storage_dir = '/../storage/'		-	внутри нам нужна только папка cache - в случае чего удаляем из неё всё кроме index.html
+
 -- /admin -> /admin-artweb
+
 --+ config_my.php
+
 --+ gulp_dir:	/catalog/view/gulp
 
 --+ кастомные позиции модулей и расширений:
